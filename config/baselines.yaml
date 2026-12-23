@@ -1,0 +1,16 @@
+# UNVALIDATED PLACEHOLDER — TODO: tune N_min and robust z-score cutoffs from field data
+status: "UNVALIDATED_PLACEHOLDER"
+min_normal_samples: 8
+robust_z_warn: 2.5
+robust_z_high: 4.0
+robust_z_cold: -2.5
+zero_mad_fallback_spread_c: 3.0 # Safe guard when MAD == 0 across baseline samples
+ambient_bands_c:
+  - { name: "cool", min_c: -10, max_c: 20 }
+  - { name: "mild", min_c: 20, max_c: 30 }
+  - { name: "warm", min_c: 30, max_c: 38 }
+  - { name: "hot", min_c: 38, max_c: 60 }
+speed_bands_kmh:
+  - { name: "low", min_kmh: 0, max_kmh: 30 }
+  - { name: "medium", min_kmh: 30, max_kmh: 55 }
+  - { name: "high", min_kmh: 55, max_kmh: 150 }

@@ -1,0 +1,46 @@
+# UNVALIDATED PLACEHOLDER — TODO: confirm exact sharp curve coordinates and hazard factor
+site_id: "SITE-CRV-01"
+name: "Sharp Curve Approach — EM Bypass Ramp (Simulated)"
+site_type: "sharp_curve"
+status: "UNVALIDATED_PLACEHOLDER"
+is_simulated: true
+location:
+  lat: 22.5210
+  lng: 88.3990
+  corridor: "EM Bypass Grade-Separator Curve"
+placement:
+  screening_before_hazard: true
+  distance_before_hazard_m: 260 # TODO
+  safe_inspection_bay: true
+  recent_braking_expected: true
+  hazard_cameras_role: "monitoring_only"
+hazard_factor: 1.25 # TODO: unvalidated placeholder multiplier
+homography_calibration:
+  calibration_id: "cal-crv-01-placeholder"
+  thermal_resolution: [160, 120]
+  matrix_3x3:
+    - [0.25, 0.0, 0.0]
+    - [0.0, 0.25, 0.0]
+    - [0.0, 0.0, 1.0]
+thresholds:
+  engine_warn_delta_c: 48.0
+  engine_crit_delta_c: 72.0
+  wheel_hot_delta_c: 42.0
+  wheel_severe_delta_c: 78.0
+  wheel_lr_diff_warn_c: 18.0
+  wheel_lr_diff_crit_c: 32.0
+  wheel_cold_delta_max_c: 8.0
+  wheel_cold_peer_diff_c: 16.0
+cameras:
+  - { device_id: "CAM-CRV-ANPR-01", role: "anpr_ir", lane: 1, monitoring_only: false }
+  - { device_id: "CAM-CRV-VIS-L1", role: "visible_left", lane: 1, monitoring_only: false }
+  - { device_id: "CAM-CRV-VIS-R1", role: "visible_right", lane: 1, monitoring_only: false }
+  - { device_id: "CAM-CRV-TH-L1", role: "thermal_left_wheels", lane: 1, monitoring_only: false }
+  - { device_id: "CAM-CRV-TH-R1", role: "thermal_right_wheels", lane: 1, monitoring_only: false }
+  - { device_id: "CAM-CRV-TH-ENG1", role: "thermal_engine", lane: 1, monitoring_only: false }
+  - { device_id: "CAM-CRV-MON-APEX", role: "visible_hazard_monitor", lane: 1, monitoring_only: true }
+sensors:
+  - { device_id: "SNS-CRV-TRG-01", role: "trigger_radar", lane: 1 }
+  - { device_id: "SNS-CRV-WIM-01", role: "wim", lane: 1 }
+  - { device_id: "SNS-CRV-WTH-01", role: "weather_ambient", lane: 1 }
+  - { device_id: "SNS-CRV-MIC-01", role: "acoustic_stub", lane: 1 }

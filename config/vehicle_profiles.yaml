@@ -1,0 +1,68 @@
+# Configurable vehicle profile table — do NOT assume engine position from class alone; supports make/model overrides.
+# UNVALIDATED PLACEHOLDERS — verify ROI coordinates on real calibrated site cameras (TODO).
+status: "UNVALIDATED_PLACEHOLDER"
+profiles:
+  - vehicle_class: "truck"
+    make_model: "*"
+    engine_position: "front"
+    thermal_camera_role: "thermal_engine"
+    visible_camera_role: "visible_left"
+    engine_surface_note: "Front grille / lower hood outer panel"
+    engine_roi_visible_xyxy: [360, 140, 560, 320]
+    axles: 3
+  - vehicle_class: "trailer_tractor"
+    make_model: "*"
+    engine_position: "under_cab"
+    thermal_camera_role: "thermal_engine"
+    visible_camera_role: "visible_left"
+    engine_surface_note: "Cab lower skirt / side engine ventilation panel"
+    engine_roi_visible_xyxy: [320, 180, 520, 340]
+    axles: 5
+  - vehicle_class: "tanker"
+    make_model: "*"
+    engine_position: "front"
+    thermal_camera_role: "thermal_engine"
+    visible_camera_role: "visible_left"
+    engine_surface_note: "Front tractor grille / lower radiator outer panel"
+    engine_roi_visible_xyxy: [350, 140, 550, 310]
+    axles: 4
+  - vehicle_class: "bus"
+    make_model: "*"
+    engine_position: "front"
+    thermal_camera_role: "thermal_engine"
+    visible_camera_role: "visible_left"
+    engine_surface_note: "Front grille outer surface (default — override per model)"
+    engine_roi_visible_xyxy: [380, 150, 580, 330]
+    axles: 2
+  - vehicle_class: "bus"
+    make_model: "VOLVO-B11R-REAR"
+    engine_position: "rear"
+    thermal_camera_role: "thermal_engine"
+    visible_camera_role: "visible_right"
+    engine_surface_note: "Rear engine bay louver / lower rear deck"
+    engine_roi_visible_xyxy: [40, 150, 220, 340]
+    axles: 2
+  - vehicle_class: "bus"
+    make_model: "TATA-STARBUS-REAR"
+    engine_position: "rear"
+    thermal_camera_role: "thermal_engine"
+    visible_camera_role: "visible_right"
+    engine_surface_note: "Rear engine compartment louver panel"
+    engine_roi_visible_xyxy: [30, 160, 210, 340]
+    axles: 2
+  - vehicle_class: "light_goods_vehicle"
+    make_model: "*"
+    engine_position: "under_cab"
+    thermal_camera_role: "thermal_engine"
+    visible_camera_role: "visible_left"
+    engine_surface_note: "Under-cab front panel"
+    engine_roi_visible_xyxy: [340, 180, 500, 320]
+    axles: 2
+  - vehicle_class: "other"
+    make_model: "*"
+    engine_position: "mid"
+    thermal_camera_role: "thermal_engine"
+    visible_camera_role: "visible_left"
+    engine_surface_note: "Mid-chassis outer panel (confirm per vehicle)"
+    engine_roi_visible_xyxy: [200, 180, 360, 340]
+    axles: 2

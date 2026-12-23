@@ -1,0 +1,23 @@
+# UNVALIDATED PLACEHOLDER WEIGHTS & THRESHOLDS — TODO: calibrate against real inspection outcomes
+status: "UNVALIDATED_PLACEHOLDER"
+weights:
+  engine: 0.22
+  wheels: 0.36
+  load: 0.20
+  visual_condition: 0.08
+  smoke: 0.04
+  records: 0.10
+bands:
+  medium_min: 35.0
+  high_min: 68.0
+coverage:
+  min_coverage_ratio: 0.50 # Below this -> status="incomplete"
+  required_for_complete: ["engine", "wheels"]
+overrides:
+  severe_wheel_rating: 85.0 # Forces High regardless of weighted average
+  severe_engine_rating: 90.0 # Forces High regardless of weighted average
+  severe_overload_pct: 25.0 # Forces High regardless of weighted average
+  severe_records_expired_count: 3 # Fitness + PUC + Insurance all expired
+cross_site_trend:
+  rise_warn_c: 12.0 # TODO: rising temperature flag between consecutive site passes
+  lookback_hours: 6

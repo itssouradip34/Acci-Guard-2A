@@ -1,0 +1,8 @@
+# Configurable retention & deletion schedule — TODO: confirm under DPDP Act 2023 legal review
+status: "UNVALIDATED_PLACEHOLDER"
+raw_visible_images_days: 30
+raw_radiometric_thermal_days: 30
+confirmed_alert_evidence_days: 365
+dismissed_alert_evidence_days: 14
+audit_log_days: 2555 # ~7 years (TODO: confirm legal mandate)
+anonymise_owner_after_days: 90

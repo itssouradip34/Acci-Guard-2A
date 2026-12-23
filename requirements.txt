@@ -1,0 +1,22 @@
+# Pinned Python dependencies for KRSIP (Acci-GUARD)
+# Note: Ultralytics YOLO defaults to AGPL-3.0. Verify Enterprise Licence before closed-source deployment.
+fastapi==0.141.1
+uvicorn==0.34.0
+pydantic==2.13.4
+PyYAML==6.0.2
+numpy==2.2.3
+opencv-python-headless==4.11.0.86
+Pillow==11.1.0
+SQLAlchemy==2.0.38
+psycopg[binary]==3.3.10
+redis==8.2.0
+minio==7.2.15
+cryptography==44.0.1
+PyJWT==2.10.1
+argon2-cffi==23.1.0
+python-multipart==0.0.20
+httpx==0.28.1
+pytest==8.3.4
+# Optional ML training / inference (install separately if running real YOLO weights):
+# torch==2.6.0
+# ultralytics==8.3.80

@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: krsip
+      POSTGRES_USER: krsip
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_dev_change_me}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [internal] # Not publicly exposed
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U krsip"]
+      interval: 10s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    networks: [internal] # Not publicly exposed
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-local_dev_minio}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-local_dev_minio_secret_change_me}
+    volumes:
+      - miniodata:/data
+    networks: [internal] # Not publicly exposed
+
+  api:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.api
+    env_file: ../.env
+    environment:
+      DATABASE_URL: postgresql+psycopg://krsip:${POSTGRES_PASSWORD:-local_dev_change_me}@postgres:5432/krsip
+      REDIS_URL: redis://redis:6379/0
+      MINIO_ENDPOINT: http://minio:9000
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on: [postgres, redis, minio]
+    networks: [internal, edge]
+
+networks:
+  internal:
+    internal: true
+  edge: {}
+
+volumes:
+  pgdata:
+  miniodata:

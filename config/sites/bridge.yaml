@@ -1,0 +1,46 @@
+# UNVALIDATED PLACEHOLDER — TODO: confirm exact site GPS, sensors, braking zones, and hazard factor with Kolkata Traffic/PWD
+site_id: "SITE-BRG-01"
+name: "Bridge Approach — Vidyasagar Setu (Simulated)"
+site_type: "bridge"
+status: "UNVALIDATED_PLACEHOLDER"
+is_simulated: true
+location:
+  lat: 22.5562
+  lng: 88.3340
+  corridor: "Second Hooghly Bridge West Approach"
+placement:
+  screening_before_hazard: true
+  distance_before_hazard_m: 350 # TODO: confirm survey distance
+  safe_inspection_bay: true
+  recent_braking_expected: true
+  hazard_cameras_role: "monitoring_only"
+hazard_factor: 1.35 # TODO: unvalidated placeholder multiplier
+homography_calibration:
+  calibration_id: "cal-brg-01-placeholder"
+  thermal_resolution: [160, 120]
+  matrix_3x3:
+    - [0.25, 0.0, 0.0]
+    - [0.0, 0.25, 0.0]
+    - [0.0, 0.0, 1.0]
+thresholds:
+  engine_warn_delta_c: 48.0 # TODO
+  engine_crit_delta_c: 72.0 # TODO
+  wheel_hot_delta_c: 42.0 # TODO
+  wheel_severe_delta_c: 78.0 # TODO
+  wheel_lr_diff_warn_c: 18.0 # TODO
+  wheel_lr_diff_crit_c: 32.0 # TODO
+  wheel_cold_delta_max_c: 8.0 # TODO (cold brake flag after braking zone)
+  wheel_cold_peer_diff_c: 16.0 # TODO
+cameras:
+  - { device_id: "CAM-BRG-ANPR-01", role: "anpr_ir", lane: 1, monitoring_only: false }
+  - { device_id: "CAM-BRG-VIS-L1", role: "visible_left", lane: 1, monitoring_only: false }
+  - { device_id: "CAM-BRG-VIS-R1", role: "visible_right", lane: 1, monitoring_only: false }
+  - { device_id: "CAM-BRG-TH-L1", role: "thermal_left_wheels", lane: 1, monitoring_only: false }
+  - { device_id: "CAM-BRG-TH-R1", role: "thermal_right_wheels", lane: 1, monitoring_only: false }
+  - { device_id: "CAM-BRG-TH-ENG1", role: "thermal_engine", lane: 1, monitoring_only: false }
+  - { device_id: "CAM-BRG-MON-DECK", role: "visible_hazard_monitor", lane: 1, monitoring_only: true }
+sensors:
+  - { device_id: "SNS-BRG-TRG-01", role: "trigger_radar", lane: 1 }
+  - { device_id: "SNS-BRG-WIM-01", role: "wim", lane: 1 }
+  - { device_id: "SNS-BRG-WTH-01", role: "weather_ambient", lane: 1 }
+  - { device_id: "SNS-BRG-MIC-01", role: "acoustic_stub", lane: 1 }

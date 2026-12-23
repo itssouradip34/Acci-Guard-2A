@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Acci-GUARD vehicle safety logo</title>
+  <desc id="desc">Saffron and white shield logo with a camera, truck, vehicle health score panel and Acci-GUARD wordmark.</desc>
+  <defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#123B83"/><stop offset="1" stop-color="#061B45"/>
+    </linearGradient>
+    <linearGradient id="saffron" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFB12B"/><stop offset="1" stop-color="#F47700"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EAF6FF"/><stop offset="1" stop-color="#A8D6F5"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#061B45" flood-opacity=".18"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="1000" fill="#FFFFFF"/>
+  <!-- Shield -->
+  <path d="M600 55 1010 205 985 590Q950 790 600 940 250 790 215 590L190 205Z"
+        fill="#FFFFFF" stroke="url(#saffron)" stroke-width="24" stroke-linejoin="round"/>
+  <path d="M600 91 972 227 950 580Q918 758 600 892 282 758 250 580L228 227Z"
+        fill="url(#navy)" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/>
+  <!-- White inner field -->
+  <path d="M600 132 922 250 904 557Q875 706 600 830 325 706 296 557L278 250Z"
+        fill="url(#glass)" stroke="#FFFFFF" stroke-width="7"/>
+  <!-- Camera housing -->
+  <g filter="url(#shadow)">
+    <path d="M490 112Q490 78 528 78H672Q710 78 710 112V142Q710 162 690 170H510Q490 162 490 142Z"
+          fill="#FFFFFF" stroke="#0B2C66" stroke-width="12"/>
+    <circle cx="600" cy="133" r="48" fill="#08234F" stroke="#F59A18" stroke-width="8"/>
+    <circle cx="600" cy="133" r="29" fill="#0E5BA8" stroke="#B9E8FF" stroke-width="5"/>
+    <circle cx="600" cy="133" r="12" fill="#071B3C"/>
+    <circle cx="590" cy="122" r="7" fill="#FFFFFF" opacity=".9"/>
+  </g>
+  <!-- Camera scan beams -->
+  <path d="M560 181 405 350H795L640 181Z" fill="#2B8DD0" opacity=".13"/>
+  <!-- Truck focus brackets -->
+  <g fill="none" stroke="#F28A00" stroke-width="13" stroke-linecap="square">
+    <path d="M350 310V260H400M710 260H760V310M350 490V540H400M710 540H760V490"/>
+  </g>
+  <!-- Truck -->
+  <g filter="url(#shadow)">
+    <path d="M420 348Q420 320 450 320H660Q690 320 690 350V530H420Z" fill="#FFFFFF" stroke="#0A2A60" stroke-width="12"/>
+    <path d="M446 350H664V420H446Z" fill="#0A2A60"/>
+    <path d="M460 360H650V405H460Z" fill="#A9DDF7"/>
+    <path d="M438 438H672V466H438Z" fill="#123B83"/>
+    <path d="M448 478H662V502H448Z" fill="#123B83"/>
+    <path d="M430 514H680V540H430Z" fill="#0A2A60"/>
+    <path d="M420 530H690V558H420Z" fill="#F28A00"/>
+    <rect x="395" y="390" width="27" height="85" rx="8" fill="#0A2A60"/>
+    <rect x="688" y="390" width="27" height="85" rx="8" fill="#0A2A60"/>
+    <path d="M442 515H477V536H442ZM633 515H668V536H633Z" fill="#DFF7FF"/>
+    <circle cx="475" cy="557" r="24" fill="#071B3C" stroke="#FFFFFF" stroke-width="8"/>
+    <circle cx="635" cy="557" r="24" fill="#071B3C" stroke="#FFFFFF" stroke-width="8"/>
+  </g>
+  <!-- Score panel -->
+  <g>
+    <rect x="775" y="290" width="170" height="270" rx="18" fill="url(#navy)" stroke="#F28A00" stroke-width="7"/>
+    <text x="860" y="333" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle">VEHICLE</text>
+    <text x="860" y="361" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle">HEALTH SCORE</text>
+    <path d="M810 405A51 51 0 0 1 910 405" fill="none" stroke="#FFFFFF" stroke-width="13" opacity=".35"/>
+    <path d="M810 405A51 51 0 0 1 887 359" fill="none" stroke="#18B85B" stroke-width="13" stroke-linecap="round"/>
+    <text x="860" y="427" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="42" font-weight="800" text-anchor="middle">92<tspan font-size="19">/100</tspan></text>
+    <g font-family="Arial,sans-serif" font-size="17" font-weight="700">
+      <circle cx="808" cy="466" r="10" fill="#16B95C"/><path d="m803 466 4 4 7-9" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+      <text x="828" y="472" fill="#FFFFFF">Braking OK</text>
+      <circle cx="808" cy="505" r="10" fill="#16B95C"/><path d="m803 505 4 4 7-9" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+      <text x="828" y="511" fill="#FFFFFF">Engine OK</text>
+      <path d="m808 526 11 20h-22Z" fill="#F6A500"/>
+      <text x="828" y="544" fill="#FFFFFF">Tyre check</text>
+    </g>
+  </g>
+  <!-- Road and lower shield detail -->
+  <path d="M425 690Q600 790 775 690" fill="none" stroke="#F28A00" stroke-width="18" stroke-linecap="round"/>
+  <path d="M470 710Q600 780 730 710" fill="none" stroke="#0B2C66" stroke-width="30" stroke-linecap="round"/>
+  <path d="M600 725V768" stroke="#FFFFFF" stroke-width="8" stroke-dasharray="16 14"/>
+  <!-- Wordmark banner -->
+  <path d="M125 590H1075L1110 660 1075 730H125L90 660Z" fill="#FFFFFF" stroke="url(#saffron)" stroke-width="15" filter="url(#shadow)"/>
+  <text x="600" y="682" text-anchor="middle" font-family="Arial,sans-serif" font-size="94" font-weight="900" letter-spacing="-4">
+    <tspan fill="#0B2C66">Acci-</tspan><tspan fill="#F47700">GUARD</tspan>
+  </text>
+  <!-- Tagline -->
+  <text x="600" y="790" text-anchor="middle" font-family="Arial,sans-serif" font-size="31" font-weight="700" fill="#0B2C66">
+    Monitor <tspan fill="#159447">•</tspan> Score <tspan fill="#159447">•</tspan> Stay Safe
+  </text>
+  <!-- Saffron / green motion accents -->
+  <path d="M120 760Q220 730 300 760" fill="none" stroke="#F28A00" stroke-width="12" stroke-linecap="round"/>
+  <path d="M900 760Q980 730 1080 760" fill="none" stroke="#159447" stroke-width="12" stroke-linecap="round"/>
+</svg>
