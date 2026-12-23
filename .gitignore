@@ -8,6 +8,7 @@ certs/
 frontend/node_modules/
 frontend/dist/
 frontend/stats.html
+frontend/tsconfig.tsbuildinfo
 .cache/
 *.db
 *.log
