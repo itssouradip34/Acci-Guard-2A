@@ -56,7 +56,9 @@ def test_api_mfa_rbac_headers_and_audit_chain() -> None:
     assert res_unauth.headers.get("X-Content-Type-Options") == "nosniff"
     assert res_unauth.headers.get("X-Frame-Options") == "DENY"
 
-    # Officer login with valid TOTP
+    # Officer login with valid TOTP (reset any prior dev lockout state first)
+    store.reset_login_failures("officer_kol_01")
+    store.reset_login_failures("admin_sys")
     officer_row = store.get_user("officer_kol_01")
     assert officer_row is not None
     code = generate_totp_code(officer_row.totp_secret)
