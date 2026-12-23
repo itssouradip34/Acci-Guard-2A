@@ -11,3 +11,8 @@ frontend/stats.html
 .cache/
 *.db
 *.log
+
+smoke_raw/
+smoke_data/
+smoke_alerts/
+plates/
