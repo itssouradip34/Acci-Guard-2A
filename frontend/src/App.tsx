@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
-import { Activity, ClipboardList, FileCheck2, MapPin, Settings, ShieldAlert } from "lucide-react";
+import { Activity, ClipboardList, FileCheck2, MapPin, Settings, ShieldAlert, Video } from "lucide-react";
 import { api } from "./api";
 import { AlertDetail } from "./components/AlertDetail";
 import { SiteMapView } from "./components/SiteMapView";
+import { LiveVision } from "./components/LiveVision";
 import { StatusBadge } from "./components/StatusBadge";
 import { type Lang, t } from "./i18n";
 import type { AuditResponse, RiskAssessment, SensorHealthItem, SessionUser, SiteInfo } from "./types";
 
-type Tab = "queue" | "map" | "sensors" | "audit" | "admin";
+type Tab = "live" | "queue" | "map" | "sensors" | "audit" | "admin";
 
 export default function App() {
   const [lang, setLang] = useState<Lang>("en");
@@ -15,8 +16,8 @@ export default function App() {
   const [tab, setTab] = useState<Tab>("queue");
 
   // Login state
-  const [username, setUsername] = useState("admin_sys");
-  const [password, setPassword] = useState("AcciAdmin@2026!");
+  const [username, setUsername] = useState("officer_kol_01");
+  const [password, setPassword] = useState("AcciOfficer@2026!");
   const [totp, setTotp] = useState("");
   const [devTotpHint, setDevTotpHint] = useState("");
   const [error, setError] = useState("");
@@ -65,7 +66,7 @@ export default function App() {
     setError("");
     void (async () => {
       try {
-        if (tab === "queue") await loadQueue();
+        if (tab === "queue" || tab === "live") await loadQueue();
         else if (tab === "map") setSites(await api.listSites(user.token));
         else if (tab === "sensors") setSensors(await api.sensorHealth(user.token));
         else if (tab === "audit") setAudit(await api.getAudit(user.token));
@@ -78,6 +79,12 @@ export default function App() {
         setError(err instanceof Error ? err.message : String(err));
       }
     })();
+  }, [user, tab, loadQueue]);
+
+  useEffect(() => {
+    if (!user || (tab !== "queue" && tab !== "live")) return;
+    const id = window.setInterval(() => { loadQueue().catch(() => setError("Could not refresh the alert list.")); }, 5000);
+    return () => window.clearInterval(id);
   }, [user, tab, loadQueue]);
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -166,8 +173,8 @@ export default function App() {
           </form>
           {devTotpHint && (
             <div className="note-box">
-              <strong>DEV-ONLY TOTP Helper:</strong> <code>{devTotpHint}</code> (disabled when <code>APP_ENV=production</code>).
-              <br />Demo data is <strong>SIMULATED</strong>. Do not enter real personal credentials.
+              <div>Demo code: <strong>{devTotpHint}</strong></div>
+              <div>Simulated data. Do not enter real credentials.</div>
             </div>
           )}
         </main>
@@ -208,6 +215,7 @@ export default function App() {
       <nav className="nav-bar" aria-label="Primary navigation">
         {[
           { id: "queue", label: t(lang, "navQueue"), Icon: ShieldAlert, show: true },
+          { id: "live", label: "Live Vision", Icon: Video, show: true },
           { id: "map", label: t(lang, "navMap"), Icon: MapPin, show: true },
           { id: "sensors", label: t(lang, "navSensors"), Icon: Activity, show: true },
           { id: "audit", label: t(lang, "navAudit"), Icon: FileCheck2, show: user.role !== "officer" },
@@ -280,13 +288,14 @@ export default function App() {
                 <thead>
                   <tr>
                     <th>Pass / Scenario</th>
-                    <th>Plate</th>
-                    <th>Class / Model</th>
-                    <th>Site (Hazard)</th>
+                    <th>Plate / Class</th>
+                    
+                    
                     <th>Engine</th>
                     <th>Wheels (Worst)</th>
+                    <th>Smoke</th>
                     <th>Load</th>
-                    <th>Vehicle Score</th>
+                    
                     <th>Priority</th>
                     <th>Risk / Decision</th>
                     <th>Action</th>
@@ -297,11 +306,10 @@ export default function App() {
                     <tr key={a.pass_id}>
                       <td>
                         <strong>{a.pass_id}</strong>
+                        <div style={{ fontSize: 11 }}>{a.site_id}</div>
                         {a.scenario_label && <div style={{ fontSize: 11, color: "#4b5769" }}>{a.scenario_label}</div>}
                       </td>
-                      <td><strong>{a.plate_display}</strong></td>
-                      <td>{a.vehicle_class}<div style={{ fontSize: 11, color: "#4b5769" }}>{a.make_model}</div></td>
-                      <td>{a.site_id}<div style={{ fontSize: 11, color: "#4b5769" }}>{a.site_type} (×{a.site_hazard_factor})</div></td>
+                      <td><strong>{a.plate_display || "Unread"}</strong><div style={{ fontSize: 11 }}>{a.vehicle_class}</div></td>
                       <td>
                         {a.engine_rating.rating !== null ? `${a.engine_rating.rating}` : "—"}
                         <div><StatusBadge status={a.engine_rating.status} /></div>
@@ -311,8 +319,8 @@ export default function App() {
                         {a.wheel_rating.worst_wheel_id && <span style={{ fontSize: 11 }}> ({a.wheel_rating.worst_wheel_id})</span>}
                         <div><StatusBadge status={a.wheel_rating.status} /></div>
                       </td>
+                      <td>{a.smoke_rating.rating !== null ? <strong>Smoke: inspect</strong> : "Not checked"}</td>
                       <td><StatusBadge status={a.load_rating.status} label={a.load_rating.rating !== null ? `${a.load_rating.rating}` : a.load_rating.status} /></td>
-                      <td><strong>{a.vehicle_score !== null ? a.vehicle_score : "—"}</strong></td>
                       <td><strong>{a.alert_priority !== null ? a.alert_priority : "—"}</strong></td>
                       <td>
                         <StatusBadge status={a.risk_band} />
@@ -329,7 +337,9 @@ export default function App() {
           </div>
         )}
 
-        {tab === "map" && <SiteMapView sites={sites} />}
+        {tab === "live" && <LiveVision token={user.token} latest={[...alerts].sort((a, b) => b.captured_at_utc.localeCompare(a.captured_at_utc))[0]} />}
+
+        {tab === "map" && <SiteMapView sites={sites} token={user.token} />}
 
         {tab === "sensors" && (
           <div className="card">

@@ -51,9 +51,23 @@ export function AlertDetail({ alert, onBack, onDecision }: Props) {
         </div>
       )}
 
+      {alert.smoke_rating.rating !== null && (
+        <div className="alert-bar" role="alert">Smoke detected: inspect. An officer or emissions test confirms the condition.</div>
+      )}
+
+      <div className="grid-2">
+        {([["Body Condition", alert.visual_rating], ["Engine Noise", alert.acoustic_rating]] as const).map(([name, m]) => (
+          <div className="card" key={name}>
+            <h3 className="card-title">{name}</h3>
+            <strong>{m.rating !== null ? `${m.rating}/100` : "Not checked"}</strong>
+            <p style={{ fontSize: 13 }}>{m.explanation}</p>
+          </div>
+        ))}
+      </div>
+
       <div className="card">
         <div className="card-title">
-          <span>Pass {alert.pass_id} — Plate {alert.plate_display} (conf {Math.round(alert.plate_confidence * 100)}%)</span>
+          <span>Pass {alert.pass_id} — Plate {alert.plate_display || "Unread"} (conf {Math.round(alert.plate_confidence * 100)}%)</span>
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
             <StatusBadge status={alert.risk_band} />
             <StatusBadge status={alert.decision} label={`Decision: ${alert.decision}`} />
@@ -94,15 +108,15 @@ export function AlertDetail({ alert, onBack, onDecision }: Props) {
       <div className="grid-2">
         <div className="card">
           <h3 className="card-title">Visible Evidence (SIMULATED)</h3>
-          {alert.visible_evidence_url && (
+          {alert.visible_evidence_url ? (
             <img src={alert.visible_evidence_url} alt={`Visible evidence for ${alert.plate_display}`} className="evidence-img" />
-          )}
+          ) : <p>No image received</p>}
         </div>
         <div className="card">
           <h3 className="card-title">Radiometric Thermal Preview (SIMULATED float32 °C)</h3>
-          {alert.thermal_evidence_url && (
+          {alert.thermal_evidence_url ? (
             <img src={alert.thermal_evidence_url} alt={`Thermal evidence for ${alert.plate_display}`} className="evidence-img" />
-          )}
+          ) : <p>No image received</p>}
         </div>
       </div>
 

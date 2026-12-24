@@ -450,3 +450,28 @@ pre.config-pre {
   font-size: 12px;
   max-height: 260px;
 }
+
+/* Saffron, white, deep blue, green */
+.nav-bar { border-bottom: 2px solid #157a3c; }
+.card { border-top: 3px solid #0b2c66; border-radius: 8px; box-shadow: 0 2px 8px rgba(11,44,102,.08); }
+.data-table th { background: #0b2c66; color: #fff; }
+.data-table tbody tr:hover { background: #fff4e8; }
+.live-layout { display: grid; grid-template-columns: 1fr 230px; gap: 12px; align-items: start; }
+.cam-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cam-tile { background: #fff; border: 2px solid #d5dbe6; border-radius: 8px; overflow: hidden; min-width: 0; }
+.cam-tile.active { border-color: #f28c28; }
+.cam-bar { display: flex; gap: 6px; padding: 6px; flex-wrap: wrap; align-items: center; border-bottom: 3px solid #157a3c; }
+.cam-bar select { max-width: 100%; }
+.cam-screen { aspect-ratio: 16/9; background: #071c42; color: #fff; display: flex; align-items: center; justify-content: center; }
+.cam-screen video { width: 100%; height: 100%; object-fit: contain; }
+.cam-screen meter { width: 70%; height: 24px; }
+.cam-note { font-size: 12px; padding: 6px; color: #4b5769; }
+.cam-item { display: block; width: 100%; margin-bottom: 6px; }
+@media (max-width: 920px) { .live-layout, .cam-grid { grid-template-columns: 1fr; } }
+
+/* balanced saffron, white, blue, green */
+.data-table th { background: #157a3c; color: #fff; }
+.card { border-top-color: #f28c28; }
+.nav-bar { border-bottom-color: #157a3c; }
+.speed-dot { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px #0b2c66;
+  color: #fff; font: bold 12px sans-serif; display: flex; align-items: center; justify-content: center; cursor: pointer; }

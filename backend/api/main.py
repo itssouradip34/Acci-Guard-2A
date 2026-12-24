@@ -331,3 +331,13 @@ def update_risk_rules(new_rules: Dict[str, Any], user: Dict[str, str] = Depends(
     save_risk_rules(new_rules)
     store.append_audit(user["username"], user["role"], "config_updated", "risk_rules.yaml", {"keys": list(new_rules.keys())})
     return {"status": "updated", "risk_rules": new_rules}
+
+
+from backend.api.live import router as live_router  # noqa: E402
+
+app.include_router(live_router, dependencies=[Depends(get_current_user)])
+
+
+from backend.api.traffic import router as traffic_router  # noqa: E402
+
+app.include_router(traffic_router, dependencies=[Depends(get_current_user)])
